@@ -24,7 +24,7 @@ describe('calculateGrade', () => {
     it('returns E for exactly the boundary at 40%', () => {
         const result = calculateGrade(40, 100);
         expect(result.grade).toBe('E');
-    })
+    });
 
     it('works with custom scheme', () => {
         const customScheme = [
@@ -34,6 +34,24 @@ describe('calculateGrade', () => {
         ];
         const result = calculateGrade(85, 100, customScheme);
         expect(result.grade).toBe('B');
-    })
+    });
+
+    it('returns rounded percentage by default', () => {
+        const result = calculateGrade(75.568, 100);
+        expect(result.percentage).toBe(75.568);
+    });
+
+    it('rounds percentage to given precision when round option is set', () => {
+        const result = calculateGrade(75.568, 100, undefined, { round: 2 });
+        expect(result.percentage).toBe(75.57);
+    });
+
+    it('rounding does not affect which grade band is matched', () => {
+        const result = calculateGrade(69.6, 100, undefined, { round: 0 });
+        expect(result.grade).toBe('B');
+        expect(result.percentage).toBe(70);
+    });
+
+    
 
 })

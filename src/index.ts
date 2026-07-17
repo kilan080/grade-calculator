@@ -17,7 +17,7 @@ export const defaultScheme: GradeBand[] = [
     { min: 0, grade: 'F' },
 ];
 
-export function calculateGrade(score: number, total: number, scheme: GradeBand[] = defaultScheme): gradeResult {
+export function calculateGrade(score: number, total: number, scheme: GradeBand[] = defaultScheme, options?: { round?: number}): gradeResult {
     if(total <= 0) {
         throw new Error('Total must be greater than 0');
     }
@@ -33,8 +33,13 @@ export function calculateGrade(score: number, total: number, scheme: GradeBand[]
     const sorted = [...scheme].sort((a, b) => b.min - a.min);
     const band = sorted.find(b => percentage >= b.min);
 
+    const roundedPercentage = options?.round !== undefined
+        ? Number(percentage.toFixed(options.round))
+        : percentage
+    
+
     return {
-        percentage,
+        percentage: roundedPercentage,
         grade: band ? band.grade : 'F',
     }
 }
