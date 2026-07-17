@@ -1,6 +1,6 @@
 {
   "name": "@kilan080/grade-calculator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A configurable grade calculator with support for custom grading schemes",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -19,7 +19,13 @@
     "test": "vitest run",
     "prepublishOnly": "npm run build && npm test"
   },
-  "keywords": ["grading", "grades", "education", "school", "calculator"],
+  "keywords": [
+    "grading",
+    "grades",
+    "education",
+    "school",
+    "calculator"
+  ],
   "license": "MIT",
   "author": "Olamilekan Kilani"
 }
